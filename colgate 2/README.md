@@ -125,6 +125,7 @@ Without an Apple Developer ID the plug-ins get an ad-hoc signature, which is eno
 Colgate's own code is under the [GNU AGPL v3](LICENSE) because it builds on [JUCE](https://juce.com) under the same licence. If you share the plug-in, you share its source too. Selling it closed-source would need a commercial JUCE licence and a licence change.
 
 - JUCE: AGPLv3. It includes the Steinberg VST3 SDK, MIT licence.
+- [hiccup-core](https://github.com/davidjohnsonmp/hiccup-core): the FFT, the WAV helpers and the installer script that every Hiccup Audio plug-in shares, AGPLv3. CMake fetches it at the commit pinned in `CMakeLists.txt`; to try changes to it, configure with `-DFETCHCONTENT_SOURCE_DIR_HICCUP_CORE=/path/to/hiccup-core`.
 - [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) typeface: SIL Open Font License ([assets/OFL.txt](source/plugin/assets/OFL.txt)), subset for the UI.
 
 This is an independent implementation written from public descriptions and published mathematics, then tuned by measuring how renders through Gullfoss differ from the dry signal. It contains no third-party plug-in code and isn't affiliated with or endorsed by Soundtheory. Gullfoss is theirs. Before publishing, check that its licence allows measuring its output for this purpose, and keep the reference audio out of this repository. Colgate is a registered trademark of Colgate-Palmolive, which is worth settling before releasing this publicly under that name. Whether US 2005/0065781 or any related patent is in force wasn't checked, so get legal advice before selling it.

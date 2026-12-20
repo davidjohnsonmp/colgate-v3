@@ -7,14 +7,14 @@
 //   colgate_render in.wav out.wav --recover 50 --tame 50 --bias 0 --brighten 0
 //                  --boost 0 --gain 0 --low 20 --high 20000 --quality normal --mode basic
 #include "ColgateEngine.h"
-#include "WavFile.h"
+#include <hiccup/WavFile.h>
 
 #include <cstdio>
 #include <memory>
 #include <string>
 
 using namespace colgate;
-using namespace colgate_tools;
+using namespace hiccup::wav;
 
 int main (int argc, char** argv)
 {

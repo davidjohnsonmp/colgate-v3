@@ -6,7 +6,8 @@
 // wherever that is possible.
 #include "TestSignals.h"
 #include "ColgateEngine.h"
-#include "Fft.h"
+
+#include <hiccup/Fft.h>
 
 #include <atomic>
 #include <chrono>
