@@ -17,6 +17,16 @@ endif()
 option(COLGATE_BUILD_PLUGIN "Build the AU and VST3 plug-ins (downloads JUCE)" ON)
 option(COLGATE_BUILD_TESTS "Build the engine test suite" ON)
 
+# Code shared by every Hiccup Audio plug-in: the FFT, the WAV helpers and the
+# installer script. Pinned to one commit, so a change there reaches Colgate only
+# when the hash here moves. To try a local checkout instead, configure with
+# -DFETCHCONTENT_SOURCE_DIR_HICCUP_CORE=/path/to/hiccup-core.
+include(FetchContent)
+FetchContent_Declare(hiccup_core
+    GIT_REPOSITORY https://github.com/davidjohnsonmp/hiccup-core.git
+    GIT_TAG 17e67ee8944d06e19f0ecc149cf62ceef79f1989)   # hiccup-core 1.0.0
+FetchContent_MakeAvailable(hiccup_core)
+
 add_subdirectory(source/engine)
 
 if(COLGATE_BUILD_TESTS)

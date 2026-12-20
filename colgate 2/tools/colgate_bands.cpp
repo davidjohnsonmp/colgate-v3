@@ -7,7 +7,7 @@
 //
 //   colgate_bands in.wav out.f32
 #include "PhaseSpaceAnalyzer.h"
-#include "WavFile.h"
+#include <hiccup/WavFile.h>
 
 #include <cstdio>
 #include <memory>
@@ -22,8 +22,8 @@ int main (int argc, char** argv)
         return 2;
     }
 
-    colgate_tools::Audio audio;
-    if (! colgate_tools::readWav (argv[1], audio) || audio.channels < 1 || audio.channels > kMaxChannels)
+    hiccup::wav::Audio audio;
+    if (! hiccup::wav::readWav (argv[1], audio) || audio.channels < 1 || audio.channels > kMaxChannels)
     {
         std::fprintf (stderr, "Couldn't read %s as mono or stereo WAV\n", argv[1]);
         return 1;

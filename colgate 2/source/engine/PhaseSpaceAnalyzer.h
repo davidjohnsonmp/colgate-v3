@@ -19,7 +19,8 @@
 // medium for the mids, short for the treble.
 #pragma once
 
-#include "Fft.h"
+#include <hiccup/Fft.h>
+
 #include "Psychoacoustics.h"
 
 #include <array>
@@ -27,6 +28,7 @@
 
 namespace colgate
 {
+using hiccup::SplitFft;
 
 // Niemitalo's 8th-order all-pass Hilbert pair. Cheap, streaming and within two
 // degrees of quadrature across 20 Hz to 20 kHz at 48 kHz.

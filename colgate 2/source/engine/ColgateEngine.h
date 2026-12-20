@@ -13,7 +13,8 @@
 // exact.
 #pragma once
 
-#include "Fft.h"
+#include <hiccup/Fft.h>
+
 #include "PerceptualField.h"
 #include "PhaseSpaceAnalyzer.h"
 #include "Psychoacoustics.h"
@@ -24,6 +25,7 @@
 
 namespace colgate
 {
+using hiccup::SplitFft;
 
 struct EngineParameters
 {
